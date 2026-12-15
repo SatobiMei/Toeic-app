@@ -953,7 +953,7 @@ function renderSettings(){
       <p class="note" style="margin-top:6px">${L("ボタンや見出しの言語です。例文の訳（国旗ボタン）は、どちらでも日本語で出ます。","For buttons and headings. Example translations (flag button) are always shown in Japanese.")}</p></div>
     <div class="field"><span class="lab">${L("効果音","Sound")}</span>
       <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[true,L("オン","On")],[false,L("オフ","Off")]].map(([k,l]) => `<button data-snd="${k}" aria-pressed="${(draft.sound !== false) === k}">${l}</button>`).join("")}</div>
-      <p class="note" style="margin-top:6px">${L("正解したときに「ピンポーン」と鳴ります。","Plays a chime when you answer correctly.")}</p></div>
+      <p class="note" style="margin-top:6px">${L("正解したときは「ピンポーン」、覚えている途中の単語を間違えたときは「ブブッ」と鳴ります。初めて見る単語の間違いでは鳴りません。","Plays a chime when you are right and a soft buzz when you miss a word you are learning.")}</p></div>
     <div style="margin-top:28px"><button class="primary" id="saveSet">${L("保存する","Save")}</button></div>
     <div class="devbox">
       <p class="small"><b>${L("動作確認用（試作のみ）","For testing (prototype only)")}</b></p>
@@ -1095,8 +1095,30 @@ function chime(){
     });
   } catch (e) {}
 }
+/* 不正解の効果音「ブブッ」（やわらかく短い2回）。初めての単語の間違いでは鳴らさない（burst と同じ） */
+function buzz(){
+  if (P.settings.sound === false) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const t = AC.currentTime, lp = AC.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 1000; lp.connect(AC.destination);
+    [[0, 0.1], [0.15, 0.22]].forEach(([d, len]) => {
+      [233, 235.3].forEach((fr, k) => {
+        const o = AC.createOscillator(), g = AC.createGain(), v = k ? 0.09 : 0.18;
+        o.type = "triangle"; o.frequency.value = fr;
+        g.gain.setValueAtTime(0.0001, t + d);
+        g.gain.linearRampToValueAtTime(v, t + d + 0.01);
+        g.gain.setValueAtTime(v, t + d + len - 0.03);
+        g.gain.linearRampToValueAtTime(0.0001, t + d + len);
+        o.connect(g); g.connect(lp);
+        o.start(t + d); o.stop(t + d + len + 0.02);
+      });
+    });
+  } catch (e) {}
+}
 function burst(ok){
-  if (ok) chime();
+  if (ok) chime(); else buzz();
   const d = document.createElement("div"); d.className = "burst"; d.setAttribute("aria-hidden", "true");
   d.innerHTML = ok ? '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#2F5BEA" stroke-width="11"/></svg>'
                    : '<svg viewBox="0 0 100 100"><path d="M22 22L78 78M78 22L22 78" stroke="#C2412D" stroke-width="12" stroke-linecap="round"/></svg>';
