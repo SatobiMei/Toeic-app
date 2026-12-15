@@ -277,6 +277,14 @@ textarea{min-height:110px;resize:vertical;font-family:"Noto Sans","Noto Sans JP"
 .k-fetch{animation:kfetch 3.4s ease-in-out infinite}.k-back{animation:kback 3.4s ease-in-out infinite}
 @keyframes kfetch{0%{transform:none;opacity:0}8%{transform:none;opacity:1}38%,48%{transform:translate(var(--tx),var(--ty));opacity:1}80%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @keyframes kback{0%{transform:none;opacity:0}8%,48%{transform:none;opacity:1}80%,88%{transform:translate(var(--tx),var(--ty));opacity:1}100%{transform:translate(var(--tx),var(--ty));opacity:0}}
+/* ---- 12/15 withdraw：手がロープをたぐる ---- */
+.k-tug{animation:ktug 3.4s ease-in-out infinite}
+@keyframes ktug{0%,22%{transform:none}32%{transform:translateX(-8px)}38%{transform:none}48%{transform:translateX(-8px)}54%,100%{transform:none}}
+/* ---- 12/15 retrieve：棒人間の足（歩くあいだだけ振る） ---- */
+.k-legA,.k-legB{transform-box:fill-box;transform-origin:50% 0;animation-duration:3.4s;animation-iteration-count:infinite;animation-timing-function:linear}
+.k-legA{animation-name:klega}.k-legB{animation-name:klegb}
+@keyframes klega{0%,8%{transform:rotate(14deg)}14%{transform:rotate(-22deg)}20%{transform:rotate(22deg)}26%{transform:rotate(-22deg)}32%{transform:rotate(22deg)}38%,48%{transform:rotate(14deg)}54%{transform:rotate(-22deg)}61%{transform:rotate(22deg)}68%{transform:rotate(-22deg)}75%{transform:rotate(22deg)}80%,100%{transform:rotate(14deg)}}
+@keyframes klegb{0%,8%{transform:rotate(-14deg)}14%{transform:rotate(22deg)}20%{transform:rotate(-22deg)}26%{transform:rotate(22deg)}32%{transform:rotate(-22deg)}38%,48%{transform:rotate(-14deg)}54%{transform:rotate(22deg)}61%{transform:rotate(-22deg)}68%{transform:rotate(22deg)}75%{transform:rotate(-22deg)}80%,100%{transform:rotate(-14deg)}}
 @media (prefers-reduced-motion: reduce){.an{animation:none!important}}
 
 /* ---- 改修で追加 ---- */
