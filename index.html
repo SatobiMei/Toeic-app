@@ -287,6 +287,37 @@ textarea{min-height:110px;resize:vertical;font-family:"Noto Sans","Noto Sans JP"
 @keyframes klegb{0%,8%{transform:rotate(-14deg)}14%{transform:rotate(22deg)}20%{transform:rotate(-22deg)}26%{transform:rotate(22deg)}32%{transform:rotate(-22deg)}38%,48%{transform:rotate(-14deg)}54%{transform:rotate(22deg)}61%{transform:rotate(-22deg)}68%{transform:rotate(22deg)}75%{transform:rotate(-22deg)}80%,100%{transform:rotate(-14deg)}}
 @media (prefers-reduced-motion: reduce){.an{animation:none!important}}
 
+/* ---- 12/16 描き直し ---- */
+.z-late,.z-st1,.z-st2,.z-st3,.z-shadow,.z-float,.z-wghost,.z-wbox,.z-whand,.z-blink,.z-gather,.z-warn,.z-pay,.z-payarr,.z-area,.z-hop{animation-duration:3.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.z-late{animation-name:zlate}@keyframes zlate{0%,58%{opacity:0}66%,85%{opacity:1}100%{opacity:0}}
+.z-st1{animation-name:zst1}.z-st2{animation-name:zst2}.z-st3{animation-name:zst3}
+@keyframes zst1{0%,22%{opacity:0}28%,85%{opacity:1}100%{opacity:0}}
+@keyframes zst2{0%,40%{opacity:0}46%,85%{opacity:1}100%{opacity:0}}
+@keyframes zst3{0%,58%{opacity:0}64%,85%{opacity:1}100%{opacity:0}}
+.z-float{animation-name:zfloat}
+@keyframes zfloat{0%{transform:none;opacity:0}8%,18%{transform:none;opacity:1}32%{transform:translate(6px,-26px)}50%{transform:translate(82px,-26px)}64%,85%{transform:translate(88px,0);opacity:1}100%{transform:translate(88px,0);opacity:0}}
+.z-shadow{transform-box:fill-box;transform-origin:center;animation-name:zshadow}
+@keyframes zshadow{0%{transform:none;opacity:0}8%,18%{transform:none;opacity:.5}32%{transform:translateX(6px) scale(.55);opacity:.25}50%{transform:translateX(82px) scale(.55);opacity:.25}64%,85%{transform:translateX(88px);opacity:.5}100%{transform:translateX(88px);opacity:0}}
+.z-wbox{animation-name:zwbox}
+@keyframes zwbox{0%{transform:none;opacity:0;animation-timing-function:linear}6%{transform:none;opacity:1;animation-timing-function:linear}48%,50%{transform:translateX(24px);animation-timing-function:ease-in}60%,85%{transform:translateX(-30px);opacity:1}100%{transform:translateX(-30px);opacity:0}}
+.z-whand{animation-name:zwhand}
+@keyframes zwhand{0%,40%{transform:translateX(-80px);opacity:0}41%{transform:translateX(-80px);opacity:1;animation-timing-function:ease-out}48%,50%{transform:none;opacity:1;animation-timing-function:ease-in}60%,85%{transform:translateX(-54px);opacity:1}100%{transform:translateX(-54px);opacity:0}}
+.z-wghost{animation-name:zwghost}@keyframes zwghost{0%,58%{opacity:0}64%,85%{opacity:1}100%{opacity:0}}
+.z-blink{animation-name:zblink}
+@keyframes zblink{0%{opacity:0}6%{opacity:1}12%{opacity:0}18%{opacity:1}24%{opacity:0}30%,85%{opacity:1}100%{opacity:0}}
+.z-gather{animation-name:zgather}
+@keyframes zgather{0%{transform:none;opacity:0}8%,32%{transform:none;opacity:1}62%,85%{transform:translate(var(--tx),var(--ty));opacity:1}100%{transform:translate(var(--tx),var(--ty));opacity:0}}
+.z-warn{animation-name:zwarn;animation-timing-function:steps(1,end)}
+@keyframes zwarn{0%,45%{opacity:0}52%{opacity:1}58%{opacity:.2}64%{opacity:1}70%{opacity:.2}76%,88%{opacity:1}100%{opacity:0}}
+.z-pay{animation-name:zpay}
+@keyframes zpay{0%,60%{transform:none;opacity:0}64%{transform:none;opacity:1}78%,88%{transform:translateX(-30px);opacity:1}100%{transform:translateX(-30px);opacity:0}}
+.z-payarr{animation-name:zpayarr}@keyframes zpayarr{0%,62%{opacity:0}68%,88%{opacity:1}100%{opacity:0}}
+.z-area{animation-name:zarea}@keyframes zarea{0%,55%{opacity:0}66%,85%{opacity:1}100%{opacity:0}}
+.z-agree{animation:zagree 3.2s ease-out infinite}@keyframes zagree{0%,55%{opacity:0}66%,90%{opacity:1}100%{opacity:0}}
+.z-hop{animation-name:zhop;animation-timing-function:ease-out}
+@keyframes zhop{0%{transform:none;opacity:0}8%,14%{transform:none;opacity:1}22%{transform:translateY(-3px)}30%{transform:none}38%{transform:translateY(-3px)}46%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@media (prefers-reduced-motion: reduce){.an{animation:none!important}}
+
 /* ---- 改修で追加 ---- */
 body.hasbar .wrap{padding-bottom:120px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 28%)}
@@ -718,6 +749,219 @@ WORDS.push(...ADD2.words);
 REL.push(ADD2.rel);
 /* ---- 12/4 追加31語（第3弾）：データは words-add3.js ---- */
 if (typeof ADD3 !== "undefined") { Object.assign(IMG, ADD3.img); WORDS.push(...ADD3.words); REL.push(...ADD3.rel); }
+/* ---- 12/16 描き直し（コアイメージ一覧を見ての本人FB・26枚） ---- */
+(() => {
+  const B = "#2F5BEA", O = "#F08A24", N = "#1A2238", G = "#8A96AB", L = "#B8C1CE", P = "#9DB3E6", BG = "#E6ECF4", SK = "#E9B98F", W = "#FFFFFF", PALE = "#DCE4F0";
+  const f = n => Math.round(n * 10) / 10;
+  const HEAD = (x, y, a, w = 3, c = O) => { const h = 7, s = 0.6; return `<path d="M${f(x - h * Math.cos(a - s))} ${f(y - h * Math.sin(a - s))}L${x} ${y}L${f(x - h * Math.cos(a + s))} ${f(y - h * Math.sin(a + s))}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; };
+  const AR = (x1, y1, x2, y2, w = 3, c = O) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>` + HEAD(x2, y2, Math.atan2(y2 - y1, x2 - x1), w, c);
+  const PS = (cx, b, s, col, sk = SK) => `<path d="M${f(cx - 14 * s)} ${b}q0 ${f(-24 * s)} ${f(14 * s)} ${f(-24 * s)}q${f(14 * s)} 0 ${f(14 * s)} ${f(24 * s)}Z" fill="${col}"/><circle cx="${cx}" cy="${f(b - 34 * s)}" r="${f(9 * s)}" fill="${sk}"/>`;
+  const COIN = (cx, cy, r, col = N, ink = W) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/><text x="${cx}" y="${f(cy + r * 0.42)}" text-anchor="middle" font-size="${f(r * 1.2)}" font-weight="700" fill="${ink}" font-family="sans-serif">¥</text>`;
+  const MARK = x => `<path d="M${x - 7} 50h14l-7 9Z" fill="${O}"/>`;
+  const C = svg => ({vb: "0 0 160 160", svg});
+  const HOUSE = (x, b, w, h, fill, extra = "") => `<path d="M${x} ${b}V${b - h * 0.6}L${x + w / 2} ${b - h}L${x + w} ${b - h * 0.6}V${b}Z" fill="${fill}" ${extra}/>`;
+  const SMIL = (attr, vals, kt = "0;.2;.6;.85;1") => `<animate attributeName="${attr}" dur="3.4s" repeatCount="indefinite" values="${vals}" keyTimes="${kt}"/>`;
+
+  /* streamline：うねった線が、なめらかに伸びて直線になる（消えずに形が変わる） */
+  const wavy = "M18 80C30 30 50 30 54 80S76 130 86 80S108 30 116 80S134 122 142 80";
+  const flat = "M18 80C30 80 50 80 54 80S76 80 86 80S108 80 116 80S134 80 142 80";
+  const streamline = `<path d="${wavy}" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round">${SMIL("d", `${wavy};${wavy};${flat};${flat};${flat}`)}${SMIL("stroke", `${G};${G};${B};${B};${B}`)}${SMIL("stroke-width", "4;4;7;7;7")}${SMIL("opacity", "0;1;1;1;0", "0;.08;.6;.88;1")}</path>
+    <circle cx="18" cy="80" r="8" fill="${N}"/><circle cx="142" cy="80" r="8" fill="${N}"/>
+    <g class="an z-late">${AR(110, 104, 140, 104)}</g>`;
+
+  /* enhance：同じものの質が、段階を追って上がる（色が濃く・星が1つずつ増える） */
+  const STAR = (cx, cy, r, col) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; d += (i ? "L" : "M") + f(cx + rr * Math.cos(a)) + " " + f(cy + rr * Math.sin(a)); } return `<path d="${d}Z" fill="${col}"/>`; };
+  const enhance = `<rect x="48" y="30" width="64" height="64" rx="8" fill="${P}">${SMIL("fill", `${P};${P};#6E8DEB;${B};${B}`, "0;.25;.45;.65;1")}</rect>
+    ${[56, 80, 104].map(x => STAR(x, 124, 11, L)).join("")}
+    ${[56, 80, 104].map((x, i) => `<g class="an z-st${i + 1}">${STAR(x, 124, 11, O)}</g>`).join("")}
+    <g class="an z-late"><path d="M44 22L46.4 27.6L52 30L46.4 32.4L44 38L41.6 32.4L36 30L41.6 27.6Z" fill="${O}"/><path d="M118 84L119.8 88.2L124 90L119.8 91.8L118 96L116.2 91.8L112 90L116.2 88.2Z" fill="${O}"/></g>`;
+
+  /* terminate：黒い丸から続くはずの点線を、青がなぞっていき、途中の壁でぶつかって終わる */
+  const terminate = `<path d="M18 80H152" stroke="${L}" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+    <circle cx="18" cy="80" r="7" fill="${N}"/>
+    <path class="an k-draw" pathLength="300" d="M18 80H98" stroke="${B}" stroke-width="10" stroke-dasharray="300 320" stroke-linecap="round"/>
+    <rect x="104" y="40" width="12" height="80" rx="3" fill="${N}"/>
+    <g class="an k-in2"><path d="M126 70l14 14M140 70l-14 14" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+
+  /* relocate：家がいったん地面を離れ、ふんわり浮いて移り、新しい場所に降りる */
+  const relocate = `<path d="M10 120H150" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse class="an z-shadow" cx="36" cy="121" rx="20" ry="3.5" fill="${G}"/>
+    <g class="an a-ghost"><path d="M18 120V88L36 72L54 88V120Z" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/></g>
+    <g class="an z-float"><path d="M18 120V88L36 72L54 88V120Z" fill="${B}"/><rect x="31" y="102" width="10" height="18" fill="${W}" opacity=".8"/></g>
+    <path d="M36 58Q80 18 124 58" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>${HEAD(124, 58, Math.atan2(40, 44))}`;
+
+  /* reimburse：点線の部分を「人 → 建物」の矢印に（先に立て替えた流れ）。線は点線のまま */
+  const reimburse = `${PS(34, 140, 1.25, N)}
+    <rect x="112" y="56" width="38" height="84" fill="${N}"/>${[64, 80, 96, 112].map(y => `<rect x="119" y="${y}" width="8" height="8" fill="${W}" opacity=".7"/><rect x="135" y="${y}" width="8" height="8" fill="${W}" opacity=".7"/>`).join("")}
+    <path d="M44 62Q78 26 104 48" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="4 4"/>${HEAD(104, 48, Math.atan2(22, 26), 2.2, G)}
+    <circle cx="76" cy="38" r="9" fill="none" stroke="${G}" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <g class="an k-mv" style="--tx:-50px;--ty:0px">${COIN(104, 108, 12, B)}</g>
+    <g class="an k-on">${AR(100, 132, 58, 132)}</g>`;
+
+  /* withdraw：前に出ていた青が少し前へ → 手がサッと伸びて、手前に引き戻す */
+  const FING = [[70.5, 96], [75.5, 98], [80.5, 96], [85.5, 92]].map(([y, x2]) => `<rect x="76" y="${y}" width="${x2 - 76}" height="4.6" rx="2.3" fill="${SK}" stroke="#C98F65" stroke-width=".8"/>`).join("");
+  const withdraw = `<rect class="an z-wghost" x="88" y="66" width="30" height="30" rx="4" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect class="an z-wbox" x="64" y="66" width="30" height="30" rx="4" fill="${B}"/>
+    <g class="an z-whand"><rect x="-70" y="73" width="136" height="16" rx="5" fill="${N}"/><rect x="62" y="69" width="20" height="23" rx="7" fill="${SK}"/>${FING}<rect x="72" y="58" width="5.5" height="15" rx="2.75" fill="${SK}" stroke="#C98F65" stroke-width=".8" transform="rotate(40 75 71)"/></g>
+    <rect x="0" y="36" width="24" height="90" rx="3" fill="${N}"/>
+    <g class="an z-late">${AR(130, 118, 44, 118, 3.5)}</g>`;
+
+  /* oversee：黒い丸を目のアイコンに */
+  const oversee = `<path class="an k-in" d="M80 40L14 122H146Z" fill="${O}" fill-opacity=".14" stroke="${O}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+    <path d="M58 26Q80 6 102 26Q80 46 58 26Z" fill="${W}" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="26" r="8" fill="${N}"/><circle cx="83" cy="23" r="2.4" fill="${W}"/>
+    ${[26, 56, 86, 116].map(x => `<rect x="${x}" y="122" width="20" height="20" rx="3" fill="${B}"/>`).join("")}
+    <path d="M10 148H150" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>`;
+
+  /* solicit：人が呼びかける（短い線がピコピコ）→ 青い丸が集まってくる */
+  const lines = s => `<path d="M${80 + s * 18} 58l${s * 9} -6M${80 + s * 20} 68h${s * 10}M${80 + s * 18} 78l${s * 9} 6" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+  const solicit = `${PS(80, 110, 1.25, N)}<g class="an z-blink">${lines(1)}${lines(-1)}</g>
+    ${[[24, 24, 30, 30], [136, 24, -30, 30], [24, 136, 30, -24], [136, 136, -30, -24]].map(([x, y, dx, dy]) => `<circle class="an z-gather" style="--tx:${dx}px;--ty:${dy}px" cx="${x}" cy="${y}" r="9" fill="${B}"/>`).join("")}`;
+
+  /* agenda：ホワイトボードの前に発表者 */
+  const agenda = `<rect width="160" height="160" fill="#DCE5F1"/>
+    <rect x="12" y="10" width="100" height="66" rx="4" fill="${W}" stroke="${N}" stroke-width="2.5"/><rect x="22" y="76" width="80" height="4" rx="2" fill="${G}"/>
+    <circle cx="26" cy="28" r="4.5" fill="${B}"/><rect x="36" y="24" width="64" height="8" rx="4" fill="${B}"/>
+    <circle cx="26" cy="44" r="4.5" fill="${L}"/><rect x="36" y="40" width="56" height="8" rx="4" fill="${L}"/>
+    <circle cx="26" cy="60" r="4.5" fill="${L}"/><rect x="36" y="56" width="56" height="8" rx="4" fill="${L}"/>
+    <path d="M128 66L104 34" stroke="${G}" stroke-width="2.5" stroke-linecap="round"/>
+    ${PS(136, 100, 1.05, "#33405E")}
+    ${PS(52, 132, 0.75, "#5D6B86")}${PS(80, 132, 0.75, "#7C9A6B", "#C98F65")}${PS(108, 132, 0.75, "#33405E")}
+    <rect x="30" y="122" width="100" height="14" rx="4" fill="${N}"/><rect x="0" y="146" width="160" height="14" fill="#B9C6D8"/>`;
+
+  /* estimate：まだ手をつけていない仕事（点線の家）を見て、頭の中で計算し「だいたい（≈）これくらい」をつかむ。お金・時間・人などどれの量にも当てはまるよう、結果は青いブロックの数（最後の1つは点線＝だいたい）で（12/16 吹き出しで考えている形に。anticipate と同じ描き方） */
+  const estimate = `<path d="M10 128H150" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>
+    ${PS(28, 128, 1, N)}
+    ${HOUSE(102, 128, 44, 50, "none", `stroke="${G}" stroke-width="2" stroke-dasharray="5 4"`)}
+    <g class="an k-on"><circle cx="38" cy="78" r="3" fill="${W}" stroke="${G}" stroke-width="1.5"/><circle cx="46" cy="68" r="4.5" fill="${W}" stroke="${G}" stroke-width="1.5"/><ellipse cx="82" cy="40" rx="48" ry="28" fill="${W}" stroke="${G}" stroke-width="1.5"/></g>
+    <g class="an a-ac1">${COIN(52, 28, 6, G)}</g>
+    <g class="an a-ac2"><circle cx="52" cy="41" r="5.5" fill="none" stroke="${G}" stroke-width="1.8"/><path d="M52 38V41L54.2 42.4" fill="none" stroke="${G}" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g class="an a-ac3"><circle cx="52" cy="51" r="2.6" fill="${G}"/><path d="M47.5 58.5q0 -5 4.5 -5q4.5 0 4.5 5Z" fill="${G}"/></g>
+    <g class="an k-in"><text x="72" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="${N}" font-family="sans-serif">≈</text>${[84, 96, 108].map(x => `<rect x="${x}" y="35" width="10" height="10" rx="2" fill="${B}"/>`).join("")}<rect x="120" y="35" width="10" height="10" rx="2" fill="none" stroke="${B}" stroke-width="1.5" stroke-dasharray="2.5 2"/></g>`;
+
+  /* subscription：決まった額（¥）をくり返し払う → 決まった間隔でサービスが届く */
+  const subscription = `<path d="M100 42A20 20 0 1 1 80 22" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>${HEAD(82, 22, 0)}
+    ${COIN(80, 42, 11)}
+    <path d="M12 124H148" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>
+    ${[34, 66, 98, 130].map((x, i) => `<path d="M${x} 124v8" stroke="${N}" stroke-width="2.5"/><g class="an a-ac${i + 1}">${COIN(x, 86, 6, G)}<rect x="${x - 11}" y="100" width="22" height="22" rx="3" fill="${B}"/></g>`).join("")}`;
+
+  /* personnel：会社のビルの中に、働く人たち */
+  const pp = (cx, b, cls) => `<g class="an ${cls}">${PS(cx, b, 0.62, B)}</g>`;
+  const personnel = `<path d="M8 148H152" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="26" y="22" width="108" height="126" fill="${PALE}" stroke="${N}" stroke-width="3"/><rect x="26" y="22" width="108" height="12" fill="${N}"/>
+    <path d="M26 70H134M26 108H134" stroke="${N}" stroke-width="2"/>
+    ${pp(46, 68, "a-ac1")}${pp(68, 68, "a-ac1")}${pp(92, 68, "a-ac2")}${pp(114, 68, "a-ac2")}
+    ${pp(46, 106, "a-ac3")}${pp(68, 106, "a-ac3")}${pp(92, 106, "a-ac4")}${pp(114, 106, "a-ac4")}
+    <rect x="70" y="120" width="20" height="28" fill="${N}"/>`;
+
+  /* deficit：足りない部分が点滅して「注意！」 */
+  const deficit = `<path d="M30 52H130" stroke="${O}" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect class="an k-gy" x="42" y="100" width="76" height="40" fill="${B}"/>
+    <rect class="an z-warn" x="44" y="54" width="72" height="44" fill="#FDE3CC" stroke="${O}" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M38 52V142H122V52" fill="none" stroke="${N}" stroke-width="4" stroke-linejoin="round"/>
+    <g class="an z-warn"><path d="M140 18L154 42H126Z" fill="${O}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M140 26V34" stroke="${W}" stroke-width="3" stroke-linecap="round"/><circle cx="140" cy="38.5" r="1.8" fill="${W}"/></g>`;
+
+  /* vendor：青い店が品物を届け（オレンジ）、グレーの会社からお金を受け取る（グレー・あとから小さく） */
+  const vendor = `<path d="M8 132H152" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="12" y="62" width="50" height="70" fill="${B}"/><path d="M6 62H68L62 48H12Z" fill="${N}"/>
+    ${[[20, 74], [44, 74], [20, 90], [44, 90]].map(([x, y]) => `<rect x="${x}" y="${y}" width="10" height="9" fill="${W}" opacity=".8"/>`).join("")}<rect x="30" y="110" width="14" height="22" fill="${W}" opacity=".8"/>
+    <rect x="112" y="56" width="38" height="76" fill="${L}"/>${[64, 82, 100].map(y => `<rect x="119" y="${y}" width="9" height="9" fill="${W}" opacity=".8"/><rect x="134" y="${y}" width="9" height="9" fill="${W}" opacity=".8"/>`).join("")}
+    <g class="an k-mv" style="--tx:50px;--ty:0px"><rect x="62" y="112" width="20" height="20" rx="2" fill="#C9A77E" stroke="#8A6A48" stroke-width="1.5"/><path d="M76 108h8l3 4-3 4h-8Z" fill="${O}"/></g>
+    <g class="an k-on">${AR(70, 36, 104, 36)}</g>
+    <g class="an z-pay">${COIN(102, 94, 9, "#6B778C")}</g>
+    <g class="an z-payarr">${AR(102, 146, 72, 146, 2.5, G)}</g>`;
+
+  /* deposit：全体（4つ分）のうち1つだけを先に置いておく（残りはあとで）。場面に寄せず図形で */
+  const deposit = `<rect x="14" y="56" width="132" height="48" rx="8" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="6 4"/>
+    ${[38, 66, 94, 122].map(x => `<circle cx="${x}" cy="80" r="13" fill="none" stroke="${G}" stroke-width="1.8" stroke-dasharray="3 3"/>`).join("")}
+    <g class="an k-dn">${COIN(38, 80, 13, B)}</g>
+    <g class="an k-in2"><path d="M24 120H52" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/><path d="M60 120H136" stroke="${G}" stroke-width="2" stroke-dasharray="4 4"/></g>`;
+
+  /* premises：建物・駐車場の車・木まで、青い線が敷地のまわりをぐるっと囲む */
+  const premises = `<rect x="8" y="8" width="144" height="144" fill="#E9EEF4"/>
+    <rect class="an z-area" x="16" y="22" width="128" height="122" rx="8" fill="${B}" fill-opacity=".14"/>
+    <rect x="28" y="44" width="50" height="62" fill="${N}"/>${[52, 68, 84].map(y => `<rect x="36" y="${y}" width="9" height="8" fill="${W}" opacity=".7"/><rect x="60" y="${y}" width="9" height="8" fill="${W}" opacity=".7"/>`).join("")}<rect x="47" y="94" width="12" height="12" fill="${W}" opacity=".8"/>
+    <path d="M92 52H134M92 52V82M106 52V82M120 52V82M134 52V82" stroke="${W}" stroke-width="2"/>
+    <rect x="94" y="58" width="10" height="18" rx="3" fill="${G}"/><rect x="122" y="58" width="10" height="18" rx="3" fill="${G}"/>
+    <path d="M53 106V144" stroke="${W}" stroke-width="8"/>
+    <circle cx="104" cy="114" r="11" fill="#7C9A6B"/><rect x="102.5" y="122" width="3" height="10" fill="#8A6A48"/><circle cx="128" cy="118" r="9" fill="#7C9A6B"/><rect x="126.5" y="124" width="3" height="8" fill="#8A6A48"/>
+    <rect class="an k-draw" pathLength="300" x="16" y="22" width="128" height="122" rx="8" fill="none" stroke="${B}" stroke-width="4" stroke-dasharray="300 320"/>`;
+
+  /* consensus：一人ひとりの吹き出しが1つの青い吹き出しにまとまり、みんな同じことを言っている */
+  const heads = [[26, "#5D6B86"], [62, "#33405E"], [98, "#7C9A6B"], [134, "#5D6B86"]];
+  const consensus = `${heads.map(([x, c]) => PS(x, 148, 0.85, c)).join("")}
+    ${heads.map(([x], i) => `<g class="an a-cs" style="--dx:${80 - x}px;--dy:-50px"><rect x="${x - 13}" y="86" width="26" height="18" rx="9" fill="${L}"/><path d="M${x - 3} 103l3 7 4-7Z" fill="${L}"/><circle cx="${x - 6}" cy="95" r="2" fill="${G}"/><circle cx="${x}" cy="95" r="2" fill="${G}"/><circle cx="${x + 6}" cy="95" r="2" fill="${G}"/></g>`).join("")}
+    <g class="an z-agree">${heads.map(([x]) => `<path d="M80 50L${x} 112" stroke="${B}" stroke-width="2" stroke-dasharray="3 3"/>`).join("")}</g>
+    <g class="an a-cb"><circle cx="80" cy="42" r="22" fill="${B}"/><path d="M70 42l7 7 13-14" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+  /* proximity：黒い丸のすぐそばにいる青が、その場でピコピコ跳ねる（この状態のこと） */
+  const proximity = `<path d="M10 106H150" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="62" cy="88" r="17" fill="${N}"/>
+    <circle class="an z-hop" cx="98" cy="88" r="17" fill="${B}"/>`;
+
+  /* patron：同じ人が何度も通う（矢印を3本、重ならないようにずらす） */
+  const arc = (y1, cy, y2, cls) => { const a = Math.atan2(y2 - cy, 98 - 70); return `<g class="an ${cls}"><path d="M40 ${y1}Q70 ${cy} 98 ${y2}" fill="none" stroke="${O}" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>${HEAD(98, y2, a, 3)}</g>`; };
+  const patron = `${PS(28, 140, 1.15, B)}
+    <rect x="104" y="72" width="46" height="70" fill="${N}"/><path d="M98 72H156L150 60H104Z" fill="${G}"/><rect x="118" y="108" width="18" height="34" fill="${W}" opacity=".8"/>
+    ${arc(112, 92, 118, "a-ac2")}${arc(100, 56, 102, "a-ac3")}${arc(88, 18, 86, "a-ac4")}`;
+
+  /* mandatory：グレーの道は4本。そのうち1本だけを、青がなぞる */
+  const mandatory = `<rect width="160" height="160" fill="${BG}"/>
+    ${[22, 58, 138].map(x => `<path d="M80 134Q80 104 ${x} 86" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/><rect x="${x - 11}" y="76" width="22" height="7" rx="2" fill="${N}"/><path d="M${x - 5} 66l10 6M${x + 5} 66l-10 6" stroke="${N}" stroke-width="2.5" stroke-linecap="round"/>`).join("")}
+    <path d="M80 134Q80 104 100 86V70" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/>
+    <path class="an k-draw" pathLength="300" d="M80 134Q80 104 100 86V70" fill="none" stroke="${B}" stroke-width="6" stroke-dasharray="300 320" stroke-linecap="round"/>
+    <g class="an k-in"><path d="M104 71.8L100 66L96 71.8" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <circle cx="80" cy="138" r="8" fill="${N}"/>`;
+
+  /* substantial / sufficient：状態を表す言葉なので動かさない */
+  const CUP = (x, y, h, col) => `<rect x="${x + 2}" y="${122 - h}" width="24" height="${h}" fill="${col}"/><path d="M${x} 74V${y}H${x + 28}V74" fill="none" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const substantial = `<rect width="160" height="160" fill="${BG}"/>${CUP(12, 122, 8, L)}${CUP(48, 122, 12, L)}${CUP(84, 122, 46, B)}${CUP(120, 122, 6, L)}${MARK(98)}`;
+  const sufficient = `<rect width="160" height="160" fill="${BG}"/>
+    ${[[8, 22, L], [44, 30, L], [84, 40, B], [124, 14, L]].map(([x, h, c]) => `<rect x="${x + 2}" y="${122 - h}" width="24" height="${h}" fill="${c}"/><path d="M${x} 82H${x + 28}" stroke="${O}" stroke-width="2" stroke-dasharray="4 3"/><path d="M${x} 74V124H${x + 28}V74" fill="none" stroke="${N}" stroke-width="2.5" stroke-linejoin="round"/>`).join("")}
+    <circle cx="112" cy="70" r="7" fill="${B}"/><path d="M108.9 70.1l2.3 2.3 4.2-4.6" fill="none" stroke="${W}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>${MARK(98)}`;
+
+  /* reluctant：足の線をやめ、頭の上にモヤモヤ（うず巻き） */
+  let sp = ""; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI * 4.2, r = 1 + 7.5 * i / 40; sp += (i ? "L" : "M") + f(98 + r * Math.cos(t)) + " " + f(86 + r * Math.sin(t)); }
+  const up = x => `<g class="an k-mv" style="--tx:0px;--ty:-36px"><circle cx="${x}" cy="112" r="11" fill="${L}"/><path d="M${x} 98L${x} 86" stroke="${G}" stroke-width="2.5" stroke-linecap="round"/><path d="M${x + 4} 91.8L${x} 86L${x - 4} 91.8" fill="none" stroke="${G}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const reluctant = `<rect width="160" height="160" fill="${BG}"/><path d="M4 136H156" stroke="${N}" stroke-width="2.5"/>
+    ${up(22)}${up(58)}${up(138)}
+    <g class="an k-mv" style="--tx:0px;--ty:-10px"><circle cx="98" cy="112" r="11" fill="${B}"/><g class="an k-in"><path d="${sp}" fill="none" stroke="${N}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
+
+  /* hazardous：青い箱にドクロのマーク */
+  const hazardous = `<rect width="160" height="160" fill="${BG}"/>
+    ${[10, 46, 126].map(x => `<rect x="${x}" y="88" width="24" height="28" rx="3" fill="${L}"/>`).join("")}
+    <rect x="86" y="88" width="24" height="28" rx="3" fill="${B}"/>
+    <circle cx="98" cy="99" r="7.5" fill="${W}"/><rect x="94" y="103" width="8" height="7" rx="1.5" fill="${W}"/><circle cx="95.2" cy="99" r="2" fill="${B}"/><circle cx="100.8" cy="99" r="2" fill="${B}"/><path d="M96 110v-3M98 110v-3M100 110v-3" stroke="${B}" stroke-width=".9"/>
+    <g class="an k-in"><path d="M82.4 93L75.2 93.5L72 87" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 82L94 76L98 70" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M113.6 93L116.8 86.5L124 87" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M113.6 111L120.8 110.5L124 117" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M82.4 111L79.2 117.5L72 117" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M4 120H156" stroke="${G}" stroke-width="2"/>${MARK(98)}`;
+
+  /* feasible：4つの計画（紙の上の点線の家）のうち、青だけが実際に建つ（implement と同じ絵の言葉） */
+  const plan = (x, col) => `<rect x="${x}" y="64" width="28" height="32" rx="2" fill="${W}" stroke="${col}" stroke-width="2"/>${HOUSE(x + 7, 90, 14, 18, "none", `stroke="${col === B ? B : G}" stroke-width="1.5" stroke-dasharray="2.5 2"`)}`;
+  const feasible = `<rect width="160" height="160" fill="${BG}"/><path d="M4 136H156" stroke="${N}" stroke-width="2.5"/>
+    ${plan(8, L)}${plan(44, L)}${plan(84, B)}${plan(122, L)}
+    ${[22, 58, 136].map(x => `<path d="M${x - 5} 116l10 10M${x + 5} 116l-10 10" stroke="${L}" stroke-width="2.5" stroke-linecap="round"/>`).join("")}
+    <g class="an k-gy">${HOUSE(86, 136, 24, 34, B)}</g>${MARK(98)}`;
+
+  /* 順番（subsequently）：数直線をやめ、A→B と 1・2 だけに */
+  const j_subsequently = `<text x="30" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="${N}" font-family="sans-serif">1</text><text x="130" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="${B}" font-family="sans-serif">2</text>
+    <rect x="8" y="70" width="44" height="26" rx="13" fill="${N}"/><text x="30" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="${W}" font-family="sans-serif">A</text>
+    <path class="an k-draw" pathLength="300" d="M56 83H100" stroke="${O}" stroke-width="5" stroke-dasharray="300 320" stroke-linecap="round"/>
+    <g class="an k-in"><path d="M98.2 87L104 83L98.2 79" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="70" width="44" height="26" rx="13" fill="${B}"/><text x="130" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="${W}" font-family="sans-serif">B</text></g>`;
+
+
+  /* venue：ピンが落ちた場所へ、人が集まってくる（12/16 グレーの丸 → 人の形に） */
+  const venue = `<ellipse cx="80" cy="122" rx="68" ry="22" fill="${PALE}" stroke="${G}" stroke-width="1.5"/><ellipse cx="80" cy="122" rx="30" ry="9" fill="${B}" fill-opacity=".3" stroke="${B}" stroke-width="2"/>
+    ${[[16, 112, 34, 6], [144, 112, -34, 6], [26, 154, 28, -12], [134, 154, -28, -12]].map(([x, b, dx, dy]) => `<g class="an z-gather" style="--tx:${dx}px;--ty:${dy}px">${PS(x, b, 0.55, G)}</g>`).join("")}
+    <g class="an k-dn"><path d="M80 120C68 100 60 90 60 78A20 20 0 1 1 100 78C100 90 92 100 80 120Z" fill="${B}"/><circle cx="80" cy="78" r="8" fill="${W}"/></g>`;
+  Object.assign(IMG, {
+    c_streamline: C(streamline), c_enhance: C(enhance), c_terminate: C(terminate), c_relocate: C(relocate), c_reimburse: C(reimburse),
+    c_withdraw: C(withdraw), c_oversee: C(oversee), c_solicit: C(solicit), n_agenda: C(agenda), n_estimate: C(estimate),
+    n_subscription: C(subscription), n_personnel: C(personnel), n_deficit: C(deficit), n_vendor: C(vendor), n_deposit: C(deposit),
+    n_premises: C(premises), n_consensus: C(consensus), n_proximity: C(proximity), n_patron: C(patron),
+    a_mandatory: C(mandatory), a_substantial: C(substantial), a_sufficient: C(sufficient), a_reluctant: C(reluctant), a_hazardous: C(hazardous), a_feasible: C(feasible),
+    j_subsequently: C(j_subsequently), n_venue: C(venue)
+  });
+})();
+
 /* 仲間の単語（意味がほぼ同じ）は、単語→画像・画像→単語の4択で同時に出さない */
 const NAKAMA = {delegate: ["allocate"], allocate: ["delegate"], retrieve: ["withdraw"], withdraw: ["retrieve"]};
 const BYID = Object.fromEntries(WORDS.map(w => [w.id, w]));
